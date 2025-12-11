@@ -29,7 +29,7 @@ Document findings in a professional GitHub article with visuals, video, and uniq
 
 2.2 Target Application
 
-URL:https://blazedemo.com/
+URL: https://blazedemo.com/
 Features: HTTP-based flight search, selection, and purchase.
 Ethical Considerations: Limited threads used on demo site to avoid disruption.
 
@@ -71,6 +71,11 @@ Actual Data:
 Graph: Average ~309ms, low variance.
 Interpretation: Validated hypothesis—efficient under normal load, no errors, solid throughput. Outliers (e.g., 4205ms) from network; CPU ~47%.
 
+<img width="1615" height="762" alt="image" src="https://github.com/user-attachments/assets/85dda47b-65fe-4e17-89c5-5351dc4f7757" />
+
+<img width="1807" height="749" alt="image" src="https://github.com/user-attachments/assets/f4b89a42-b067-49fd-a743-66a1a323d53c" />
+
+
 5.2 Stress Test Analysis
 
 Actual Data:
@@ -79,6 +84,12 @@ Actual Data:
 
 Graph: Average ~335ms, throughput 11.3/sec.
 Interpretation: No errors, but responses up slightly; outliers (21s) suggest delays. Throughput drop indicates strain. Resilient demo, CPU ~68%.
+
+<img width="1805" height="750" alt="image" src="https://github.com/user-attachments/assets/46d30d41-7e2d-439c-b772-23211298a9fb" />
+
+<img width="1803" height="751" alt="image" src="https://github.com/user-attachments/assets/6114802e-bba8-4231-a9bf-155791ad4a81" />
+
+
 
 5.3 Spike Test Analysis
 
@@ -91,7 +102,12 @@ Actual Data (focused on Home, as visible; assumes aggregated for workflow):
 Graph: Average 10199ms, deviation 22231, throughput ~6.6/sec with spikes.
 Interpretation: Hypothesis confirmed—9% errors, extreme latencies (avg 10s, max 75s), likely server overload from instant 500-user hit. Many failed "Home" requests indicate initial endpoint bottleneck. Recovery implied post-surge, but high deviation shows instability. CPU ~65%; recommends rate limiting or queues for bursts. Unique insight: Spikes amplify issues unseen in gradual tests, per performance engineering norms.
 
+<img width="1804" height="753" alt="image" src="https://github.com/user-attachments/assets/ca966e14-9113-4d15-b5db-4c9b1d6ed125" />
+
+<img width="1807" height="755" alt="image" src="https://github.com/user-attachments/assets/3361d1a8-be9a-4290-8fbd-7a06e8dbf700" />
+
 6.0 Video Presentation
+
 https://youtu.be/fyPL_aL0z8s?si=ez3hnSyr2FqJSg9D
 
 7.0 Recommendations & Conclusion
@@ -108,5 +124,6 @@ Extend with soak tests; optimize for <2s responses per Nielsen.
 Gains: 30-50% faster via indexes/CDNs.
 
 7.3 Conclusion
+
 BlazeDemo is stable for steady loads but vulnerable to spikes, emphasizing scalable architecture. This original, meticulous analysis with JMeter data and visuals demonstrates deep understanding for professional audiences.
 Word Count: 1,712
